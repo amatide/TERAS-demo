@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TERAS Demo — Tertib Registrasi Administrasi Surat</title>
+<meta name="description" content="Demo publik TERAS: aplikasi penomoran dan registrasi surat puskesmas. Mode demo dengan data contoh fiktif, tersimpan hanya di browser pengunjung.">
+<link rel="canonical" href="https://demo-teras.pages.dev/">
+<meta property="og:title" content="TERAS Demo — Tertib Registrasi Administrasi Surat">
+<meta property="og:description" content="Coba aplikasi penomoran surat puskesmas: input, monitoring, laporan, dan verifikasi. Data contoh fiktif.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://demo-teras.pages.dev/">
+<style>
+:root{--navy:#0b2a4a;--navy2:#123a63;--teal:#0e7c86;--teal2:#12a3ad;--bg:#eef3f7;--card:#fff;--ink:#16324a;--muted:#64798c;--line:#dbe5ee;--amber:#b45309;--amberbg:#fef3c7;--red:#b91c1c;--green:#15803d;--radius:14px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--teal)}button{font:inherit;cursor:pointer}
+.demo-banner{background:var(--amberbg);color:var(--amber);text-align:center;padding:8px 12px;font-size:13px;font-weight:600;border-bottom:1px solid #fcd34d}
+.demo-banner button{margin-left:10px;background:#fff;border:1px solid var(--amber);color:var(--amber);border-radius:999px;padding:2px 12px;font-size:12px;font-weight:700}
+header.top{background:linear-gradient(120deg,var(--navy),var(--navy2) 60%,var(--teal));color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:46px;height:46px;border-radius:12px;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+.brand h1{margin:0;font-size:20px;letter-spacing:.5px}.brand p{margin:2px 0 0;font-size:12.5px;opacity:.85}
+nav.main{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav.main button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-size:13.5px}
+nav.main button.active{background:#fff;color:var(--navy);font-weight:700}
+nav.main button:hover{background:rgba(255,255,255,.28)}nav.main button.active:hover{background:#fff}
+.userchip{font-size:13px;background:rgba(255,255,255,.15);padding:7px 12px;border-radius:999px}
+main{max-width:1080px;margin:0 auto;padding:22px 16px 90px}
+.hero{background:linear-gradient(120deg,var(--navy2),var(--teal));color:#fff;border-radius:var(--radius);padding:28px 24px;margin-bottom:18px}
+.hero h2{margin:0 0 8px;font-size:26px}.hero p{margin:0;opacity:.92;max-width:640px;line-height:1.55}
+.hero .cta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 3px rgba(11,42,74,.06)}
+.kpi .num{font-size:34px;font-weight:800;color:var(--navy)}.kpi .lbl{color:var(--muted);font-size:13px;margin-top:2px}
+h2.page{margin:4px 0 4px;font-size:23px;color:var(--navy)}p.sub{margin:0 0 16px;color:var(--muted)}
+.btn{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-weight:700}
+.btn:hover{background:var(--teal2)}.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.danger{background:var(--red)}.btn.small{padding:6px 12px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 5px;color:var(--navy)}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--teal2);border-color:transparent}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.chip{background:#e6f2f4;color:var(--navy);border:1px solid #c4dde2;border-radius:999px;padding:5px 12px;font-size:12.5px}
+.chip:hover{background:#d2e8ec}
+.preview{background:#eef7f8;border:1px dashed var(--teal);border-radius:12px;padding:14px 16px;margin-top:16px}
+.preview .no{font-size:20px;font-weight:800;color:var(--navy);letter-spacing:.4px}
+.warn{background:var(--amberbg);border:1px solid #fcd34d;color:var(--amber);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:13.5px;display:none}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover{background:#f2f8fa}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+.badge.terbit{background:#dcfce7;color:var(--green)}.badge.batal{background:#fee2e2;color:var(--red)}
+.badge.cat{background:#e0ecf7;color:var(--navy)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar .fill{width:100%;max-width:44px;background:linear-gradient(180deg,var(--teal2),var(--navy2));border-radius:6px 6px 0 0;min-height:3px}
+.bar .bl{font-size:11px;color:var(--muted)}.bar .bv{font-size:12px;font-weight:700;color:var(--navy)}
+.modal-bg{position:fixed;inset:0;background:rgba(11,42,74,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:24px;max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 12px;color:var(--navy)}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:7px 12px;font-size:14px}.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;display:none;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.bottomnav{display:none}
+.login-wrap{max-width:420px;margin:30px auto}
+.creds{background:#eef7f8;border:1px solid #c4dde2;border-radius:12px;padding:12px 16px;font-size:14px;margin-top:16px;line-height:1.7}
+code{background:#e8eff5;padding:1px 7px;border-radius:6px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:20px 16px 90px}
+.verify-ok{background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:18px;margin-top:16px}
+.verify-no{background:#fef2f2;border:1px solid #fca5a5;border-radius:12px;padding:18px;margin-top:16px}
+ol.guide{line-height:1.75;padding-left:22px}
+@media(max-width:720px){
+ nav.main{display:none}.filters{grid-template-columns:1fr 1fr}
+ .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:40}
+ .bottomnav button{flex:1;background:none;border:none;padding:11px 2px;font-size:12px;color:var(--muted);font-weight:600}
+ .bottomnav button.active{color:var(--teal);border-top:3px solid var(--teal)}
+ table .hide-m{display:none}.hero h2{font-size:21px}
+}
+@media print{.demo-banner,header.top,.bottomnav,footer,.no-print{display:none!important}main{padding:0}}
+</style>
+</head>
+<body>
+<div class="demo-banner">MODE DEMO — data contoh fiktif, tersimpan hanya di browser Anda. Bukan data surat asli.<button onclick="resetDemo()">Reset Data Demo</button></div>
+<header class="top">
+ <div class="logo">T</div>
+ <div class="brand"><h1>TERAS <span style="font-weight:400">Demo</span></h1><p>Tertib Registrasi Administrasi Surat — Puskesmas Contoh</p></div>
+ <nav class="main" id="topnav"></nav>
+ <span class="userchip" id="userchip" style="display:none"></span>
+</header>
+<main id="app"></main>
+<footer>TERAS Demo — versi portofolio. Versi produksi berjalan dengan Google Apps Script + Google Sheets + Cloudflare Pages.<br>Semua nama &amp; data di halaman ini fiktif.</footer>
+<nav class="bottomnav" id="bottomnav"></nav>
+<div class="modal-bg" id="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+var LS_KEY="teras_demo_v1";
+var ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+var MONTHS_ID=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+var CATS={SKS:"Surat Keterangan Sakit",SKD:"Surat Keterangan Diagnosa",CATIN:"Pemeriksaan Calon Pengantin",RUJUKAN:"Surat Rujukan",LAINNYA:"Surat Keterangan Lainnya"};
+var REGIONS=["Desa Sukamaju","Desa Sukamakmur","Desa Karangrejo","Desa Wonosari","Desa Tegalrejo","Desa Banyuurip","Desa Sidomulyo","Desa Sumberagung","Kecamatan Contoh","Luar Wilayah"];
+var USERS={demo:{pass:"demo123",name:"Petugas Demo",role:"PETUGAS"},admin:{pass:"admin123",name:"Admin Demo",role:"ADMIN"}};
+var ROUTES={"/":"beranda","/beranda":"beranda","/login":"login","/dashboard":"dashboard","/input":"input","/monitoring":"monitoring","/surat":"monitoring","/laporan":"laporan","/verifikasi":"verifikasi","/panduan":"panduan","/profil":"profil"};
+var PATHS={beranda:"/beranda",login:"/login",dashboard:"/dashboard",input:"/input",monitoring:"/monitoring",laporan:"/laporan",verifikasi:"/verifikasi",panduan:"/panduan",profil:"/profil"};
+var state={letters:[],user:null,route:"beranda",pending:null};
+
+function seedLetters(){
+ var names=["BUDI CONTOH","SITI DEMO","AGUS TELADAN","RINA CONTOH","JOKO DEMO","DEWI TELADAN","ANDI CONTOH","MAYA DEMO","RUDI TELADAN","LILIS CONTOH","EKO DEMO","NINA TELADAN","BAMBANG CONTOH","TUTI DEMO","HENDRA TELADAN","SARI CONTOH","YUSUF DEMO","ANI TELADAN","DODI CONTOH","WATI DEMO"];
+ var cats=["SKS","SKD","CATIN","SKS","RUJUKAN","SKD","CATIN","SKS","LAINNYA","SKD"];
+ var out=[],seqByMonth={},i;
+ for(i=0;i<42;i++){
+  var month=i%12, day=1+(i*7)%27, cat=cats[i%cats.length];
+  seqByMonth[month]=(seqByMonth[month]||0)+1;
+  var seq=seqByMonth[month];
+  var name=names[i%names.length]; if(cat==="CATIN"&&i%20>=10)name="PASANGAN "+name;
+  var date="2026-"+String(month+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+  out.push({id:"DMO"+(1000+i),seq:seq,cat:cat,name:name,region:REGIONS[i%REGIONS.length],subject:CATS[cat],date:date,status:(i===17?"DIBATALKAN":"TERBIT"),staff:i%3===0?"Admin Demo":"Petugas Demo",token:"DEMO-"+String(1000+i*37)});
+ }
+ out.sort(function(a,b){return a.date<b.date?-1:1});
+ return out;
+}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({letters:state.letters,user:state.user}))}catch(e){}}
+function load(){
+ try{var raw=localStorage.getItem(LS_KEY);if(raw){var d=JSON.parse(raw);if(d&&d.letters){state.letters=d.letters;state.user=d.user||null;return}}}catch(e){}
+ state.letters=seedLetters();save();
+}
+function resetDemo(){try{localStorage.removeItem(LS_KEY)}catch(e){}state.letters=seedLetters();state.user=null;save();toast("Data demo direset ke contoh awal.");navigate("beranda")}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fullNo(l){var p=l.date.split("-");return "445.9/"+l.cat+"/"+String(l.seq).padStart(3,"0")+"/"+ROMAN[+p[1]-1]+"/"+p[0]}
+function fmtDate(iso){var p=iso.split("-");return +p[2]+" "+MONTHS_ID[+p[1]-1]+" "+p[0]}
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(function(){t.style.display="none"},3400)}
+function activeLetters(){return state.letters.filter(function(l){return l.status==="TERBIT"})}
+function nextSeq(dateIso){var p=dateIso.split("-"),max=0;state.letters.forEach(function(l){var q=l.date.split("-");if(q[0]===p[0]&&q[1]===p[1]&&l.seq>max)max=l.seq});return max+1}
+
+function navigate(route,replace){
+ if(["dashboard","input","monitoring","laporan","profil"].indexOf(route)>=0&&!state.user){state.pending=route;route="login"}
+ state.route=route;
+ var path=PATHS[route]||"/beranda";
+ if(location.pathname!==path){if(replace)history.replaceState(null,"",path);else history.pushState(null,"",path)}
+ render();
+ window.scrollTo(0,0);
+}
+window.addEventListener("popstate",function(){navigate(ROUTES[location.pathname]||"beranda",true)});
+
+function renderNav(){
+ var items=[["beranda","Beranda"],["verifikasi","Verifikasi"],["panduan","Panduan"]];
+ if(state.user){items=[["dashboard","Dashboard"],["input","Input Surat"],["monitoring","Monitoring"],["laporan","Laporan"],["verifikasi","Verifikasi"],["profil","Profil"]]}
+ var html=items.map(function(it){return '<button class="'+(state.route===it[0]?"active":"")+'" onclick="navigate(\''+it[0]+'\')">'+it[1]+"</button>"}).join("");
+ if(state.user)html+='<button onclick="logout()">Keluar</button>';
+ else html+='<button class="'+(state.route==="login"?"active":"")+'" onclick="navigate(\'login\')">Login Petugas</button>';
+ document.getElementById("topnav").innerHTML=html;
+ var bitems=state.user?[["dashboard","Beranda"],["input","Input"],["monitoring","Surat"],["laporan","Laporan"],["verifikasi","Verifikasi"]]:[["beranda","Beranda"],["verifikasi","Verifikasi"],["panduan","Panduan"],["login","Login"]];
+ document.getElementById("bottomnav").innerHTML=bitems.map(function(it){return '<button class="'+(state.route===it[0]?"active":"")+'" onclick="navigate(\''+it[0]+'\')">'+it[1]+"</button>"}).join("");
+ var uc=document.getElementById("userchip");
+ if(state.user){uc.style.display="";uc.textContent=state.user.name+" ("+state.user.role+")"}else uc.style.display="none";
+}
+function render(){
+ renderNav();
+ var v={beranda:vBeranda,login:vLogin,dashboard:vDashboard,input:vInput,monitoring:vMonitoring,laporan:vLaporan,verifikasi:vVerifikasi,panduan:vPanduan,profil:vProfil}[state.route]||vBeranda;
+ document.getElementById("app").innerHTML=v();
+ if(state.route==="input")updatePreview();
+ if(state.route==="monitoring")applyFilter();
+}
+
+function vBeranda(){
+ var act=activeLetters(),y2026=act.filter(function(l){return l.date.indexOf("2026-")===0});
+ var dec=y2026.filter(function(l){return l.date.indexOf("2026-12")===0});
+ var perMonth=MONTHS_ID.map(function(m,i){return y2026.filter(function(l){return +l.date.split("-")[1]===i+1}).length});
+ var max=Math.max.apply(null,perMonth.concat([1]));
+ var bars=perMonth.map(function(n,i){return '<div class="bar"><span class="bv">'+n+'</span><div class="fill" style="height:'+Math.round(n/max*100)+'%"></div><span class="bl">'+MONTHS_ID[i].slice(0,3)+"</span></div>"}).join("");
+ return '<div class="hero"><h2>Penomoran surat, tertib tanpa buku register</h2><p>TERAS membantu petugas puskesmas menerbitkan nomor surat berurutan otomatis, memantau riwayat, membuat laporan, dan memverifikasi keaslian nomor surat. Ini versi demo publik — silakan coba semua fiturnya dengan data contoh.</p><div class="cta"><button class="btn" onclick="navigate(\'login\')">Coba Login Demo</button><button class="btn secondary" onclick="navigate(\'verifikasi\')">Verifikasi Surat</button></div></div>'
+ +'<div class="grid"><div class="card kpi"><div class="num">'+y2026.length+'</div><div class="lbl">Total Surat Tahun 2026 (contoh)</div></div>'
+ +'<div class="card kpi"><div class="num">'+dec.length+'</div><div class="lbl">Surat Bulan Desember 2026</div></div>'
+ +'<div class="card kpi"><div class="num">'+act.length+'</div><div class="lbl">Akumulasi Surat Terbit</div></div></div>'
+ +'<div class="card"><h3 style="margin:0 0 6px;color:var(--navy)">Surat per Bulan — 2026</h3><div class="bars">'+bars+"</div></div>";
+}
+function vLogin(){
+ return '<div class="login-wrap"><div class="card"><h2 class="page">Portal Login TERAS</h2><p class="sub">Masuk untuk mencoba input &amp; monitoring surat.</p>'
+ +'<label>Username</label><input id="li-user" autocomplete="username" placeholder="demo">'
+ +'<label>Password</label><input id="li-pass" type="password" autocomplete="current-password" placeholder="demo123" onkeydown="if(event.key===\'Enter\')doLogin()">'
+ +'<div class="warn" id="li-err"></div>'
+ +'<button class="btn" style="width:100%;margin-top:18px" onclick="doLogin()">Masuk ke Sistem</button>'
+ +'<div class="creds"><strong>Akun demo (silakan dipakai):</strong><br>Petugas: <code>demo</code> / <code>demo123</code><br>Admin: <code>admin</code> / <code>admin123</code></div>'
+ +"</div></div>";
+}
+function doLogin(){
+ var u=document.getElementById("li-user").value.trim().toLowerCase(),p=document.getElementById("li-pass").value;
+ var rec=USERS[u];
+ if(!rec||rec.pass!==p){var e=document.getElementById("li-err");e.style.display="block";e.textContent="Username atau password demo tidak cocok. Pakai demo/demo123 atau admin/admin123.";return}
+ state.user={username:u,name:rec.name,role:rec.role};save();
+ toast("Login berhasil. Selamat datang, "+rec.name+".");
+ var dest=state.pending||"dashboard";state.pending=null;navigate(dest);
+}
+function logout(){state.user=null;save();toast("Anda sudah keluar dari demo.");navigate("beranda")}
+function vDashboard(){
+ var act=activeLetters(),today=new Date().toISOString().slice(0,10);
+ var todayN=act.filter(function(l){return l.date===today}).length;
+ var recent=state.letters.slice().sort(function(a,b){return a.date<b.date?1:-1}).slice(0,6);
+ var rows=recent.map(function(l){return "<tr><td><strong>"+esc(fullNo(l))+"</strong></td><td>"+esc(l.name)+'</td><td class="hide-m">'+esc(fmtDate(l.date))+'</td><td><span class="badge '+(l.status==="TERBIT"?"terbit":"batal")+'">'+l.status+"</span></td></tr>"}).join("");
+ return '<h2 class="page">Dashboard '+(state.user.role==="ADMIN"?"Admin":"Petugas")+'</h2><p class="sub">Selamat datang, '+esc(state.user.name)+". Ringkasan data contoh demo.</p>"
+ +'<div class="grid"><div class="card kpi"><div class="num">'+todayN+'</div><div class="lbl">Surat Hari Ini</div></div>'
+ +'<div class="card kpi"><div class="num">'+act.length+'</div><div class="lbl">Total Surat Terbit</div></div>'
+ +'<div class="card kpi"><div class="num">'+state.letters.filter(function(l){return l.status==="DIBATALKAN"}).length+'</div><div class="lbl">Surat Dibatalkan</div></div></div>'
+ +'<div class="card"><h3 style="margin:0 0 10px;color:var(--navy)">Surat Terakhir</h3><table><tr><th>Nomor Surat</th><th>Penerima</th><th class="hide-m">Tanggal</th><th>Status</th></tr>'+rows+"</table>"
+ +'<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="navigate(\'input\')">+ Input Surat Baru</button><button class="btn secondary" onclick="navigate(\'monitoring\')">Lihat Monitoring</button></div></div>';
+}
+function vInput(){
+ var today=new Date().toISOString().slice(0,10);
+ var catOpts=Object.keys(CATS).map(function(c){return '<option value="'+c+'">'+c+" — "+CATS[c]+"</option>"}).join("");
+ var chips=REGIONS.map(function(r){return '<button type="button" class="chip" onclick="pickRegion(\''+r+'\')">'+r+"</button>"}).join("");
+ return '<h2 class="page">Input Surat Baru</h2><p class="sub">Nomor urut diterbitkan otomatis berurutan per bulan, lintas kategori.</p><div class="card">'
+ +'<label>Kategori Surat</label><select id="in-cat" onchange="updatePreview()">'+catOpts+"</select>"
+ +'<label>Nama Penerima</label><input id="in-name" placeholder="cth. BUDI CONTOH" oninput="this.value=this.value.toUpperCase();checkDup()">'
+ +'<label>Wilayah / Keterangan</label><input id="in-region" placeholder="cth. Desa Sukamaju"><div class="chips">'+chips+"</div>"
+ +'<label>Perihal</label><input id="in-subject" value="'+CATS.SKS+'">'
+ +'<label>Tanggal Surat</label><input id="in-date" type="date" value="'+today+'" onchange="updatePreview();checkDup()">'
+ +'<div class="warn" id="dup-warn"></div>'
+ +'<div class="preview"><div style="font-size:12px;color:var(--muted)">PRATINJAU NOMOR BERIKUTNYA</div><div class="no" id="pv-no">—</div><div style="font-size:13px;color:var(--muted)" id="pv-sheet"></div></div>'
+ +'<button class="btn" style="margin-top:18px" onclick="submitLetter()">Terbitkan Nomor Surat</button>'
+ +"</div>";
+}
+function pickRegion(r){document.getElementById("in-region").value=r}
+function updatePreview(){
+ var cat=document.getElementById("in-cat").value,date=document.getElementById("in-date").value||new Date().toISOString().slice(0,10);
+ var subj=document.getElementById("in-subject");if(Object.values(CATS).indexOf(subj.value)>=0)subj.value=CATS[cat];
+ var seq=nextSeq(date),p=date.split("-");
+ document.getElementById("pv-no").textContent="445.9/"+cat+"/"+String(seq).padStart(3,"0")+"/"+ROMAN[+p[1]-1]+"/"+p[0];
+ document.getElementById("pv-sheet").textContent="Target sheet: "+MONTHS_ID[+p[1]-1].slice(0,3).toUpperCase()+" "+p[0].slice(2)+" (demo)";
+}
+function checkDup(){
+ var name=document.getElementById("in-name").value.trim(),date=document.getElementById("in-date").value,w=document.getElementById("dup-warn");
+ var dup=state.letters.some(function(l){return l.name===name&&l.date===date&&l.status==="TERBIT"});
+ if(name&&dup){w.style.display="block";w.textContent="Peringatan: nama yang sama sudah diterbitkan pada tanggal ini. Periksa kembali agar tidak dobel."}
+ else w.style.display="none";
+}
+function submitLetter(){
+ var name=document.getElementById("in-name").value.trim().toUpperCase();
+ var region=document.getElementById("in-region").value.trim()||"-";
+ var cat=document.getElementById("in-cat").value,date=document.getElementById("in-date").value;
+ var subject=document.getElementById("in-subject").value.trim()||CATS[cat];
+ if(!name){toast("Nama penerima wajib diisi.");return}
+ if(!date){toast("Tanggal surat wajib diisi.");return}
+ var letter={id:"DMO"+Date.now(),seq:nextSeq(date),cat:cat,name:name,region:region,subject:subject,date:date,status:"TERBIT",staff:state.user.name,token:"DEMO-"+Math.floor(1000+Math.random()*9000)};
+ state.letters.push(letter);save();
+ toast("Surat terbit: "+fullNo(letter)+" (token verifikasi "+letter.token+")");
+ navigate("monitoring");
+}
+function vMonitoring(){
+ var catOpts='<option value="">Semua Kategori</option>'+Object.keys(CATS).map(function(c){return '<option value="'+c+'">'+c+"</option>"}).join("");
+ var monOpts='<option value="">Semua Bulan</option>'+MONTHS_ID.map(function(m,i){return '<option value="'+(i+1)+'">'+m+"</option>"}).join("");
+ return '<h2 class="page">Monitoring Surat Terbit</h2><p class="sub">Klik baris untuk detail. Data contoh demo.</p>'
+ +'<div class="filters"><input id="f-q" placeholder="Cari nama / nomor surat…" oninput="applyFilter()">'
+ +'<select id="f-cat" onchange="applyFilter()">'+catOpts+'</select><select id="f-mon" onchange="applyFilter()">'+monOpts+'</select>'
+ +'<select id="f-status" onchange="applyFilter()"><option value="">Semua Status</option><option>TERBIT</option><option>DIBATALKAN</option></select></div>'
+ +'<div class="card" style="padding:6px 14px"><table><tr><th>Nomor Surat</th><th>Penerima</th><th class="hide-m">Wilayah</th><th class="hide-m">Tanggal</th><th>Status</th></tr><tbody id="mon-body"></tbody></table>'
+ +'<p class="sub" id="mon-count" style="margin:12px 0"></p></div>';
+}
+function applyFilter(){
+ var q=(document.getElementById("f-q").value||"").toUpperCase(),cat=document.getElementById("f-cat").value,mon=document.getElementById("f-mon").value,st=document.getElementById("f-status").value;
+ var rows=state.letters.filter(function(l){
+  if(cat&&l.cat!==cat)return false;if(st&&l.status!==st)return false;
+  if(mon&&+l.date.split("-")[1]!==+mon)return false;
+  if(q&&(l.name+" "+fullNo(l)).indexOf(q)<0)return false;return true;
+ }).sort(function(a,b){return a.date<b.date?1:-1});
+ document.getElementById("mon-body").innerHTML=rows.map(function(l){
+  return '<tr class="row" onclick="showDetail(\''+l.id+'\')"><td><strong>'+esc(fullNo(l))+'</strong><br><span class="badge cat">'+l.cat+'</span></td><td>'+esc(l.name)+'<br><span style="color:var(--muted);font-size:12.5px">'+esc(l.subject)+'</span></td><td class="hide-m">'+esc(l.region)+'</td><td class="hide-m">'+esc(fmtDate(l.date))+'</td><td><span class="badge '+(l.status==="TERBIT"?"terbit":"batal")+'">'+l.status+"</span></td></tr>";
+ }).join("")||'<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:26px">Tidak ada surat yang cocok.</td></tr>';
+ document.getElementById("mon-count").textContent="Menampilkan "+rows.length+" dari "+state.letters.length+" surat (demo).";
+}
+function showDetail(id){
+ var l=state.letters.find(function(x){return x.id===id});if(!l)return;
+ document.getElementById("modal").innerHTML="<h3>"+esc(fullNo(l))+'</h3><dl class="kv">'
+ +"<dt>Penerima</dt><dd>"+esc(l.name)+"</dd><dt>Kategori</dt><dd>"+l.cat+" — "+esc(CATS[l.cat])+"</dd>"
+ +"<dt>Perihal</dt><dd>"+esc(l.subject)+"</dd><dt>Wilayah</dt><dd>"+esc(l.region)+"</dd>"
+ +"<dt>Tanggal</dt><dd>"+esc(fmtDate(l.date))+"</dd><dt>Petugas</dt><dd>"+esc(l.staff)+"</dd>"
+ +"<dt>Status</dt><dd>"+l.status+"</dd><dt>Token Verifikasi</dt><dd><code>"+esc(l.token)+"</code></dd></dl>"
+ +'<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn secondary" onclick="closeModal()">Tutup</button>'
+ +(l.status==="TERBIT"?'<button class="btn danger" onclick="cancelLetter(\''+l.id+'\')">Batalkan Surat</button>':"")+"</div>";
+ document.getElementById("modalbg").style.display="flex";
+}
+function closeModal(){document.getElementById("modalbg").style.display="none"}
+function cancelLetter(id){
+ var l=state.letters.find(function(x){return x.id===id});if(!l)return;
+ l.status="DIBATALKAN";save();closeModal();toast("Surat "+fullNo(l)+" dibatalkan (demo).");render();
+}
+function vLaporan(){
+ var act=activeLetters();
+ var catRows=Object.keys(CATS).map(function(c){var n=act.filter(function(l){return l.cat===c}).length;return "<tr><td><span class='badge cat'>"+c+"</span></td><td>"+esc(CATS[c])+"</td><td><strong>"+n+"</strong></td></tr>"}).join("");
+ var monRows=MONTHS_ID.map(function(m,i){var n=act.filter(function(l){return l.date.indexOf("2026-")===0&&+l.date.split("-")[1]===i+1}).length;return "<tr><td>"+m+" 2026</td><td><strong>"+n+"</strong></td></tr>"}).join("");
+ return '<h2 class="page">Laporan Rekap Surat</h2><p class="sub">Rekap data contoh demo tahun 2026.</p>'
+ +'<div class="grid"><div class="card"><h3 style="margin:0 0 10px;color:var(--navy)">Per Kategori</h3><table><tr><th>Kode</th><th>Kategori</th><th>Jumlah</th></tr>'+catRows+"</table></div>"
+ +'<div class="card"><h3 style="margin:0 0 10px;color:var(--navy)">Per Bulan</h3><table><tr><th>Bulan</th><th>Jumlah</th></tr>'+monRows+"</table></div></div>"
+ +'<div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="downloadCsv()">Unduh CSV</button><button class="btn secondary" onclick="window.print()">Cetak / PDF</button></div>';
+}
+function downloadCsv(){
+ var lines=["Nomor Surat,Tanggal,Kategori,Penerima,Wilayah,Perihal,Status,Petugas"];
+ state.letters.slice().sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(l){
+  lines.push([fullNo(l),l.date,l.cat,'"'+l.name.replace(/"/g,'""')+'"','"'+l.region.replace(/"/g,'""')+'"','"'+l.subject.replace(/"/g,'""')+'"',l.status,l.staff].join(","));
+ });
+ var blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="laporan-teras-demo.csv";a.click();URL.revokeObjectURL(a.href);
+ toast("CSV laporan demo diunduh.");
+}
+function vVerifikasi(){
+ var sample=activeLetters()[0];
+ return '<h2 class="page">Verifikasi Registrasi Surat</h2><p class="sub">Masukkan nomor surat lengkap atau token verifikasi untuk memastikan surat tercatat.</p><div class="card">'
+ +'<label>Nomor Surat / Token</label><input id="vf-q" placeholder="cth. '+(sample?esc(fullNo(sample)):"445.9/SKS/001/I/2026")+'" onkeydown="if(event.key===\'Enter\')doVerify()">'
+ +(sample?'<p class="sub" style="margin-top:8px">Contoh yang bisa dicoba: <code>'+esc(fullNo(sample))+'</code> atau token <code>'+esc(sample.token)+"</code></p>":"")
+ +'<button class="btn" style="margin-top:8px" onclick="doVerify()">Verifikasi</button><div id="vf-result"></div></div>';
+}
+function doVerify(){
+ var q=document.getElementById("vf-q").value.trim().toUpperCase(),box=document.getElementById("vf-result");
+ var l=state.letters.find(function(x){return fullNo(x).toUpperCase()===q||x.token.toUpperCase()===q});
+ if(!l){box.innerHTML='<div class="verify-no"><strong>Tidak ditemukan.</strong><br>Nomor/token tersebut tidak tercatat di data demo.</div>';return}
+ box.innerHTML='<div class="verify-ok"><strong>'+(l.status==="TERBIT"?"✓ Surat Terverifikasi":"Surat Tercatat (Dibatalkan)")+'</strong><dl class="kv" style="margin-top:12px">'
+ +"<dt>Nomor Surat</dt><dd>"+esc(fullNo(l))+"</dd><dt>Penerima</dt><dd>"+esc(l.name)+"</dd>"
+ +"<dt>Perihal</dt><dd>"+esc(l.subject)+"</dd><dt>Tanggal</dt><dd>"+esc(fmtDate(l.date))+"</dd><dt>Status</dt><dd>"+l.status+"</dd></dl></div>";
+}
+function vPanduan(){
+ return '<h2 class="page">Panduan Penggunaan</h2><p class="sub">Alur singkat memakai TERAS (demo).</p><div class="card"><ol class="guide">'
+ +"<li><strong>Login</strong> dengan akun demo <code>demo</code> / <code>demo123</code> (atau admin <code>admin</code> / <code>admin123</code>).</li>"
+ +"<li><strong>Input Surat:</strong> pilih kategori, isi nama penerima (otomatis huruf kapital), wilayah, dan tanggal. Pratinjau nomor berikutnya tampil otomatis — nomor urut berjalan lintas kategori per bulan.</li>"
+ +"<li>Perhatikan <strong>peringatan dobel</strong> bila nama yang sama sudah diterbitkan pada tanggal yang sama.</li>"
+ +"<li><strong>Monitoring:</strong> cari/filter surat, klik baris untuk detail dan token verifikasi, batalkan bila salah terbit.</li>"
+ +"<li><strong>Laporan:</strong> rekap per kategori &amp; bulan, unduh CSV, atau cetak/PDF.</li>"
+ +"<li><strong>Verifikasi:</strong> publik dapat memeriksa keaslian nomor surat tanpa login.</li>"
+ +"<li>Data demo tersimpan hanya di browser Anda — gunakan tombol <strong>Reset Data Demo</strong> di banner atas untuk kembali ke contoh awal.</li>"
+ +"</ol></div>";
+}
+function vProfil(){
+ return '<h2 class="page">Profil</h2><p class="sub">Akun demo yang sedang dipakai.</p><div class="card"><dl class="kv">'
+ +"<dt>Nama</dt><dd>"+esc(state.user.name)+"</dd><dt>Username</dt><dd>"+esc(state.user.username)+"</dd>"
+ +"<dt>Peran</dt><dd>"+esc(state.user.role)+"</dd><dt>Unit</dt><dd>Puskesmas Contoh (demo)</dd></dl>"
+ +'<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn secondary" onclick="resetDemo()">Reset Data Demo</button><button class="btn danger" onclick="logout()">Keluar</button></div></div>';
+}
+load();
+navigate(ROUTES[location.pathname]||"beranda",true);
+</script>
+</body>
+</html>

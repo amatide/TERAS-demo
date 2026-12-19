@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://demo-teras.pages.dev/sitemap.xml
