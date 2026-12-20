@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0F2942"/>
+  <rect y="470" width="1200" height="160" fill="#0F766E"/>
+  <text x="80" y="190" font-family="Arial, Helvetica, sans-serif" font-size="110" font-weight="800" fill="#FFFFFF">TERAS</text>
+  <text x="84" y="262" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="600" fill="#99F6E4">Tertib Registrasi Administrasi Surat</text>
+  <text x="84" y="340" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#CBD5E1">Aplikasi penomoran surat puskesmas — demo publik</text>
+  <text x="84" y="392" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#94A3B8">Input surat · Monitoring · Laporan · Verifikasi QR</text>
+  <text x="80" y="560" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF">demo-teras.pages.dev</text>
+  <text x="820" y="560" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#CCFBF1">demo / demo123</text>
+</svg>
