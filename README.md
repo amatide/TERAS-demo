@@ -7,6 +7,14 @@ oleh publik.
 
 **Coba langsung:** https://demo-teras.pages.dev
 
+## 🎬 Video Demo
+
+<video src="https://github.com/amatide/TERAS-demo/raw/main/teras-demo.mp4" controls width="720"></video>
+
+▶️ [Tonton video demo (39 detik)](https://github.com/amatide/TERAS-demo/blob/main/teras-demo.mp4) —
+alur login, input surat dengan nomor otomatis, monitoring, verifikasi QR,
+dan laporan. Semua data di video adalah data contoh fiktif.
+
 ## Akun Demo
 
 | Peran   | Username | Password   |
