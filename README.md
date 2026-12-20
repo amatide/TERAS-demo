@@ -23,7 +23,7 @@ oleh publik.
 - **Beranda publik** — statistik surat tahun berjalan, bulan ini, akumulasi,
   dan grafik surat per bulan.
 - **Input surat** — nomor urut otomatis lintas kategori per bulan
-  (format `445.9/KATEGORI/NNN/BULAN-ROMAWI/TAHUN`), pratinjau nomor realtime,
+  (format `KATEGORI/NNN/BULAN-ROMAWI/TAHUN`), pratinjau nomor realtime,
   nama penerima huruf kapital otomatis, chip wilayah, peringatan dobel.
   Kategori: SKS, SKD, CATIN, RUJUKAN, LAINNYA.
 - **Monitoring** — pencarian instan, filter kategori/bulan/status,
@@ -64,8 +64,10 @@ Google Sheets (database: registry nomor, verifikasi, audit log)
 ### Repo demo ini
 
 Situs statis murni tanpa build step (`index.html` satu file + `_redirects`),
-di-deploy ke Cloudflare Pages. Logika demo berjalan sepenuhnya di browser
-dengan data contoh yang di-seed ±40 surat fiktif.
+di-deploy ke Cloudflare Pages. Tampilannya memakai frontend asli TERAS
+(HTML/CSS/JS yang sama dengan produksi); panggilan server Apps Script
+diganti mock di browser dengan data contoh yang di-seed 60 surat fiktif
+Januari–Desember 2026, tersimpan di `localStorage` pengunjung.
 
 ## Menjalankan Lokal
 
@@ -79,6 +81,7 @@ di server lokal sederhana, buka dari `/` lalu navigasi lewat menu.
 
 ## Catatan
 
-- Demo ini replika tampilan/alur untuk portofolio, bukan sistem produksi.
+- Demo ini memakai tampilan asli TERAS dengan backend mock untuk portofolio,
+  bukan sistem produksi; tidak terhubung ke database surat asli.
 - Jangan masukkan data pribadi asli ke demo — data hanya tersimpan lokal
   di browser Anda.
